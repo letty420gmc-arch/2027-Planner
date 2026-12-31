@@ -1,0 +1,9 @@
+// node --test tests/parse.test.js
+const test = require('node:test'), a = require('node:assert'); const st = require('../js/store.js'); global.D = st.D; const { parseDay } = require('../js/parse.js');
+const now = { date: '2027-01-06', time: '13:00' }, p = (t, s) => parseDay(t, now.date, now, s), b = r => r.map(x => [x.title, x.date.slice(5), x.time].join('|'));
+test('times', () => { a.deepEqual(b(p('Gym at 6, call mom at 3pm, lunch at noon')), ['Gym|01-06|18:00', 'Call mom|01-06|15:00', 'Lunch|01-06|12:00']); a.deepEqual(b(p('dinner tonight at 8 and wake up tomorrow at 7')), ['Dinner|01-06|20:00', 'Wake up|01-07|07:00']); a.deepEqual(b(p('standup at 9:15')), ['Standup|01-06|21:15']); });
+test('days', () => { a.deepEqual(b(p('dentist friday 9:30am, pay rent feb 1, party 3/14, trip next wednesday')), ['Dentist|01-08|09:30', 'Pay rent|02-01|', 'Party|03-14|', 'Trip|01-13|']); a.equal(p('taxes dec 30')[0].date, '2027-12-30'); });
+test('and stays inside a title', () => a.deepEqual(b(p('make mac and cheese')), ['Make mac and cheese|01-06|']));
+test('logs', () => a.deepEqual(p('drank 16 oz, read 20 pages, took creatine', [{ id: 's', name: 'Creatine' }]).map(x => x.kind), ['water', 'read', 'supp']));
+test('odd input', () => { a.deepEqual(p(' , ; '), []); a.equal(p('meet at 45')[0].title, 'Meet at 45'); a.equal(p('call monday.com')[0].title.length > 0, true); });
+test('repeat and streak', () => { const s = st.blank(); s.tasks = [{ id: 1, date: '2027-01-01', title: 'x', time: '', rep: 'week', done: {}, skip: { '2027-01-15': 1 } }]; a.equal(st.Q.tasks(s, '2027-01-08').length, 1); a.equal(st.Q.tasks(s, '2027-01-15').length, 0); a.equal(st.Q.tasks(s, '2027-01-09').length, 0); const e = st.sample(); a.deepEqual(e.habits.map(h => st.Q.habit(e, h.id)), [12, 5, 3, 21]); a.equal(st.Q.read(e), 12); });
