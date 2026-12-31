@@ -18,32 +18,31 @@
 #fuego h2,#trigo h2{padding-bottom:.13em}#fuego{background:#c62a17;color:#fff3e2}#trigo{background:#e79a1d;color:#1d1005;--btn:#1d1005;--btnink:#fff3e2}#grano{background:#57290f;color:#fbe6c8}#tenedor{background:#f4e6cf;color:#141110;--btn:#141110;--btnink:#fff}
 .trio{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;align-items:end;margin-top:10px}.trio article{text-align:center;position:relative}.trio img{width:120%;max-width:none;margin:0 -10%;transition:transform .6s cubic-bezier(.2,1.5,.4,1)}.trio article:hover img{transform:translateY(-16px) scale(1.07)}.trio h3{font:700 clamp(24px,2.1vw,36px)/1 var(--fd);margin:4px 0 12px}.trio .btn{min-height:46px;padding:0 18px}
 @media(max-width:900px){.trio{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:10px 20px;scrollbar-width:none}.trio article{flex:0 0 66vw;scroll-snap-align:center}}
-.pan2{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:5vw}.bunx{position:relative;aspect-ratio:1}.bunx img{position:absolute;inset:0;width:100%}
-.duo{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:3vw;align-items:center}.duo article img{width:100%}.duo h3{font:700 clamp(28px,3vw,50px)/1 var(--fd)}.duo p{margin:8px 0 16px}
+.pan2{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:5vw}.bunx{position:relative;aspect-ratio:1}.bunx img{position:absolute;left:4%;width:92%}.bunx img:first-child{bottom:10%}.bunx img:last-child{bottom:30%;left:7%;width:86%;z-index:1}
+.duo{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:3vw;align-items:center}.duo video{width:100%;aspect-ratio:3/4;border-radius:14px}.duo video:last-child{margin-top:80px}.duo h3{font:700 clamp(28px,3vw,50px)/1 var(--fd)}.duo p{margin:8px 0 16px}
 .ten2{display:grid;grid-template-columns:1fr minmax(0,560px);gap:5vw;align-items:center}.ten2 figure{margin-top:28px}.ten2 figure img{width:100%;border-radius:4px}
 #tenedor h2{font-size:clamp(76px,12.5vw,230px)}
-@media(max-width:900px){.pan2,.ten2{grid-template-columns:1fr}.duo{grid-template-columns:1fr 1fr}.duo>div{grid-column:1/3}.duo .btn{padding:0 16px}}
+@media(max-width:900px){.pan2,.ten2{grid-template-columns:1fr}.duo{grid-template-columns:1fr 1fr}.duo video:last-child{margin-top:0}.duo>div{grid-column:1/3}.duo .btn{padding:0 16px}}
 .logow{display:flex;align-items:center;gap:0;overflow:hidden;background:#e9cfa9;color:#111;padding:18px 0}.logow div{display:flex;flex:none;gap:46px;padding-right:46px;align-items:center;font:800 clamp(40px,5vw,84px)/1 var(--fd);white-space:nowrap}.logow img{width:1.15em;height:1.15em}
 </style>
 <!--nav-->
 <main id="carta">
 <section class="x" aria-label="Los cuatro cuartos de la casa"><h1 style="position:absolute;opacity:0">Arte Sano House</h1>
-<a class="f" href="#fuego" data-c="50,74"><b>Fuego</b><img src="img/glaseada.webp" alt=""></a><a class="w" href="#trigo" data-c="74,50"><b>Trigo</b><small>Pan de sésamo, dorado y brillante</small><img src="img/L_top.webp" alt=""></a><a class="t" href="#tenedor" data-c="26,50"><b>Mesa</b><small>El salón, los cumpleaños, tu lugar</small><img src="img/fries.webp" alt=""></a><a class="g" href="#grano" data-c="50,26"><b>Grano</b><img src="img/latte.webp" alt=""></a>
+<a class="f" href="#fuego" data-c="50,74"><b>Fuego</b><img src="img/portachuelena.webp" alt=""></a><a class="w" href="#trigo" data-c="74,50"><b>Trigo</b><small>El pan de la casa, dorado y brillante</small><img src="img/l_tapa.webp" alt=""></a><a class="t" href="#tenedor" data-c="26,50"><b>Mesa</b><small>El salón, los festejos, tu lugar</small><img src="img/papas.webp" alt=""></a><a class="g" href="#grano" data-c="50,26"><b>Grano</b><img src="img/latte.webp" alt=""></a>
 <div class="med"><canvas></canvas></div></section>
 <div class="logow" aria-hidden="true"></div>
-<section class="wo sec" id="fuego"><div class="wrap"><h2>Fuego</h2><p class="ld" style="margin-top:34px">Todo lo que toca la plancha o la freidora. Bordes crocantes, centro jugoso, salsa en la muñeca.</p><div class="trio"></div></div></section>
-<section class="wo sec" id="trigo"><div class="wrap pan2"><div><h2>Trigo</h2><p class="ld">El pan no es un detalle. Es lo primero que tocás: brioche con sésamo blanco y negro, tostado del lado de adentro para que aguante la salsa.</p><button class="btn" data-add="burger">Probarlo en la Doble Arte, Bs 42</button></div><div class="bunx" aria-hidden="true"><img src="img/L_bot.webp" alt=""><img src="img/L_top.webp" alt=""></div></div></section>
-<section class="wo sec" id="grano"><div class="wrap duo"><div><h2>Grano</h2><p class="ld">Después de la hamburguesa, o en lugar del postre. Un café que se toma sin apuro.</p></div></div></section>
+<section class="wo sec" id="fuego"><div class="wrap"><h2>Fuego</h2><p class="ld" style="margin-top:34px">Blend de carne a la plancha, queso mixto y dos salsas con cada hamburguesa.</p><div class="trio"></div><ul data-more></ul></div></section>
+<section class="wo sec" id="trigo"><div class="wrap pan2"><div><h2>Trigo</h2><p class="ld">El pan no es un detalle, es lo primero que tocás. Pan de especialidad, hecho para la casa, con sésamo blanco y negro.</p><button class="btn" data-add="portachuelena">Probarlo en la Portachueleña, Bs 45</button></div><div class="bunx" aria-hidden="true"><img src="img/l_base.webp" alt=""><img src="img/l_tapa.webp" alt=""></div></div></section>
+<section class="wo sec" id="grano"><div class="wrap duo"><div><h2>Grano</h2><p class="ld">Antes de las hamburguesas estuvo el café: la casa empezó como la primera cafetería de especialidad de Portachuelo. Café tostado por la casa y servido a mano.</p><button class="btn" style="margin-top:24px" data-add="latte">Agregar un latte</button></div><video data-v="img/v_latte.mp4" poster="img/v_latte.webp" aria-label="Latte servido a mano en la barra"></video><video data-v="img/v_tueste.mp4" poster="img/v_tueste.webp" aria-label="Granos de café saliendo de la tostadora"></video></div></section>
 <section class="wo sec" id="tenedor"><div class="wrap ten2"><div><h2>Tu mesa</h2><p class="ld">Una mesa para dos o el salón entero con globos y torta. Contanos qué festejan.</p><button class="btn" data-open-book="Cumpleaños">Festejar un cumpleaños</button><figure data-rise><img src="img/foto-salon.webp" alt="Una celebración en el salón" loading="lazy"></figure></div><div data-book=""></div></div></section>
 </main>
 <!--foot-->
 <!--core-->
 <script type="module">
 import{Stage,T,tex,tryGL}from'./js/fx.js';
-const{MENU,by,$,$$,I,calm}=A;A.smooth();
-$('.trio').innerHTML=['glaseada','burger','crispy','tenders','fries'].map(by).map(m=>`<article><img src="${I(m.id)}" alt="" loading="lazy"><h3>${m.n}</h3><button class="btn" data-add="${m.id}">Agregar, Bs ${m.p}</button></article>`).join('');
-$('.duo').insertAdjacentHTML('beforeend',['latte','iced'].map(by).map(m=>`<article><img src="${I(m.id)}" alt="" loading="lazy"><h3>${m.n}</h3><p>${m.k}</p><button class="btn" data-add="${m.id}">Agregar, Bs ${m.p}</button></article>`).join(''));
-$('.logow').innerHTML=`<div>${Array(4).fill('Arte Sano House <img src="img/logo-negro.svg" alt=""> Santa Cruz <img src="img/logo-negro.svg" alt="">').join(' ')}</div>`.repeat(2);
+const{MENU,by,ag,$,$$,I,calm}=A;A.smooth();
+$('.trio').innerHTML=['portachuelena','ahumada','parmesan','pepper','aros'].map(by).map(m=>`<article><img src="${I(m.id)}" alt="" loading="lazy"><h3>${m.n}</h3><button class="btn" data-add="${m.id}">${ag(m)}</button></article>`).join('');
+$('.logow').innerHTML=`<div>${Array(4).fill('Arte Sano House <img src="img/logo-negro.svg" alt=""> Santa Cruz y Portachuelo <img src="img/logo-negro.svg" alt="">').join(' ')}</div>`.repeat(2);
 if(!calm){const w=gsap.to('.logow div',{xPercent:-100,duration:34,ease:'none',repeat:-1});ScrollTrigger.create({onUpdate:s=>gsap.to(w,{timeScale:1+Math.abs(s.getVelocity())/350,duration:.3,overwrite:true,onComplete:()=>gsap.to(w,{timeScale:1,duration:1})})})}
 // the X opens toward the pointer
 const x=$('.x'),P={x:50,y:50},put=()=>{x.style.setProperty('--cx',P.x+'%');x.style.setProperty('--cy',P.y+'%')};const to=(a,b)=>gsap.to(P,{x:a,y:b,duration:.9,ease:'elastic.out(1,.75)',onUpdate:put,overwrite:true});let coin=null;

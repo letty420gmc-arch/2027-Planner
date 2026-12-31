@@ -28,5 +28,10 @@ export function shade(cv,frag,uni={},scale=.6){
 export const col=h=>new T.Color(h);            // linear, for materials
 export const srgb=h=>{const c=new T.Color();c.setStyle(h,T.LinearSRGBColorSpace);return c}; // raw, for shade()
 export const tryGL=f=>{try{return f()}catch(e){console.warn('no webgl',e);document.documentElement.classList.add('nogl');return null}};
-// 24-frame turntable drawn on a 2d canvas
-export function turntable(cv,name='spin/glaseada_',N=24){const c=cv.getContext('2d'),im=[...Array(N)].map((_,i)=>{const m=new Image();m.src=`img/${name}${String(i).padStart(2,'0')}.webp`;return m});let cur=-1;const set=a=>{const i=((Math.round(a)%N)+N)%N;if(i===cur)return;const m=im[i].complete&&im[i].naturalWidth?im[i]:null;if(!m)return;cur=i;c.clearRect(0,0,cv.width,cv.height);c.drawImage(m,0,0,cv.width,cv.height)};cv.width=cv.height=640;im[0].onload=()=>set(0);return{set,N}}
+// a cut-out photo bent over a dome: turn it and near parts move more than far ones
+export function relief(cv,src,{calm=false,depth=.95}={}){
+  const S=new Stage(cv,{fov:26,z:12}),g=new T.PlaneGeometry(1,1,70,70),p=g.attributes.position;
+  for(let i=0;i<p.count;i++){const x=p.getX(i)*2.1,y=p.getY(i)*2.4,r=x*x+y*y;p.setZ(i,(r<1?Math.sqrt(1-r)*.42:-(Math.sqrt(r)-1)*.25)*depth)}
+  const m=new T.Mesh(g,new T.MeshBasicMaterial({map:tex(src),transparent:true,alphaTest:.02,side:T.DoubleSide}));S.scene.add(m);S.resize(()=>m.scale.setScalar(Math.min(S.vw,S.vh)*.93));
+  let a=0,b=0,va=0,vb=0,hold=0;S.on.push((t,d)=>{const k=60*d;hold=Math.max(0,hold-d);const ta=calm?0:Math.sin(t*.8)*.34+S.m.sx*.16,tb=calm?0:Math.sin(t*.6)*.05-S.m.sy*.08;if(!hold){va+=(ta-a)*.012*k;vb+=(tb-b)*.02*k}va*=.92;vb*=.9;a=Math.max(-.72,Math.min(.72,a+va*k));b=Math.max(-.3,Math.min(.3,b+vb*k));m.rotation.set(b,a,Math.sin(t*.5)*.012);m.position.y=calm?0:Math.sin(t*1.1)*.05});
+  return{push(x,y){hold=.35;va+=x*.35;vb+=y*.35},stage:S}}
