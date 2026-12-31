@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Arte Sano House: Sabores</title>
+<meta name="claude:search" content="Restaurant website mockup where swiping changes the dish and the colour of the whole site, with floating ingredients and a build-your-own panel.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#a81f14">
+<link rel="icon" href="img/logo-negro.svg">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Figtree:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="js/core.css">
+<style>
+.nav{position:fixed;z-index:50;left:0;right:0;top:0;display:flex;align-items:center;gap:28px;padding:max(14px,env(safe-area-inset-top)) max(20px,3vw) 14px}
+.nav .links{margin-left:auto;display:flex;gap:26px}.nav .links a{text-decoration:none;font-weight:600;padding:12px 0}.nav .links a:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}.nav .btn{min-height:46px;padding:0 22px}
+.nav{transition:transform .35s cubic-bezier(.3,0,.1,1),background .25s}.nav.up:not(:focus-within){transform:translateY(-105%)}.nav.solid{background:var(--navbg,#141110)}
+@media(max-width:820px){.nav .links{display:none}.nav .btn{margin-left:auto}}
+.wrap{padding-inline:max(20px,5vw);max-width:1480px;margin-inline:auto}.sec{padding-block:clamp(72px,10vw,150px)}
+.big{font-family:var(--fd);font-weight:var(--fw,800);line-height:.95;font-size:clamp(42px,7vw,112px);letter-spacing:var(--ls,-.01em)}
+.foot{padding:clamp(56px,8vw,110px) max(20px,5vw) 110px;background:var(--fbg,var(--ink));color:var(--fink,var(--bg));--btn:var(--fink,var(--bg));--btnink:var(--fbg,var(--ink));position:relative}
+.fg{display:grid;grid-template-columns:auto 1fr auto;gap:clamp(28px,5vw,80px);align-items:center;max-width:1380px;margin:auto}.foot h2{font-family:var(--fd);font-weight:var(--fw,800);font-size:clamp(34px,4.6vw,70px);line-height:1;letter-spacing:var(--ls,-.01em)}.fa{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}.foot li a,.foot li{line-height:2.5}.fn{max-width:1380px;margin:46px auto 0;font-size:14px;opacity:.78}
+@media(max-width:900px){.fg{grid-template-columns:1fr}.fl{width:130px;height:130px}}
+</style>
+<style>
+:root{--bg:#a81f14;--bg2:#d8402a;--ink:#fff6ea;--fd:'Bowlby One',Impact,sans-serif;--fb:'Figtree',system-ui,sans-serif;--fw:400;--fbg:#120d0b;--fink:#e9cfa9;--btn:#fff6ea;--btnink:#1a0d08}
+body{background:var(--bg)}
+.hero{height:100svh;min-height:660px;position:relative;overflow:hidden;background:radial-gradient(circle at 50% 48%,var(--bg2),var(--bg) 62%);user-select:none}
+.ghost{position:absolute;left:50%;top:47%;transform:translate(-50%,-50%);font:400 min(27vw,46vh)/1 var(--fd);color:var(--bg);white-space:nowrap;letter-spacing:-.03em;opacity:.62}
+.hero canvas.gl{position:absolute;inset:0;width:100%;height:100%}.hero .still{display:none}.nogl .hero .still{display:block;position:absolute;left:50%;top:50%;width:min(60vh,80vw);transform:translate(-50%,-50%)}
+.info,.pan,.rail,.opn{z-index:3}.info{position:absolute;left:max(20px,5vw);top:50%;transform:translateY(-50%);width:min(350px,27vw)}
+.info h1{font:400 clamp(34px,3.7vw,62px)/1 var(--fd)}.info .k{font-weight:800;font-size:19px;line-height:1.25;margin:16px 0 8px}.info .d{opacity:.94}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}.tags span{border:1.5px solid #fff8;border-radius:99px;padding:5px 14px;font-size:14.5px;font-weight:600}
+.pr{font:400 38px/1 var(--fd)}
+.pan{position:absolute;right:max(20px,4vw);top:50%;transform:translateY(-50%);width:310px;background:#0003;border-radius:26px;padding:22px;box-shadow:inset 0 0 0 1.5px #fff3}
+.pan h2{font:800 20px/1.1 var(--fb);margin-bottom:14px}.pan fieldset{border:0;padding:0;margin:0 0 14px}.pan legend{font-weight:600;font-size:14.5px;margin-bottom:7px;padding:0}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:#0003;border-radius:14px;padding:4px}.seg label{position:relative;display:grid;place-items:center;min-height:44px;border-radius:11px;font-weight:700;font-size:14.5px;cursor:pointer;text-align:center;line-height:1.1}.seg input{position:absolute;opacity:0;inset:0}.seg label:has(:checked){background:#fff6ea;color:#1a0d08}.seg label:has(:focus-visible){outline:3px solid #fff}
+.ck label{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:600;cursor:pointer}.ck input{width:22px;height:22px;accent-color:#fff6ea}.ck span{margin-left:auto;opacity:.9}
+.pan .btn{width:100%;margin-top:4px}
+.rail{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);display:flex;align-items:center;gap:10px}.rail .th{width:62px;height:62px;border-radius:50%;background:#0002;padding:5px;transition:.35s;flex:none}.rail .th img{width:100%;height:100%;object-fit:contain}.rail .th.on{background:#fff6ea;transform:scale(1.2);margin:0 7px}.rail .ar{width:48px;height:48px;border-radius:50%;box-shadow:inset 0 0 0 2px #fff9;font-size:20px;flex:none}
+.opn{display:none}
+@media(max-width:1080px){.pan{width:270px;padding:18px}.info{width:250px}}
+@media(max-width:900px){
+ .hero{min-height:700px;height:100svh}.info{top:84px;left:20px;right:20px;transform:none;width:auto;text-align:center}.info h1{font-size:clamp(33px,9.6vw,60px)}.info .d,.info .tags{display:none}.info .k{font-size:16.5px;margin:10px 0}.pr{font-size:30px}
+ .ghost{font-size:37vw;top:52%}.rail{bottom:92px;gap:5px}.rail .th{width:44px;height:44px;padding:3px}.rail .th.on{margin:0 4px}.rail .ar{display:none}
+ .opn{display:inline-flex;position:absolute;left:50%;bottom:158px;transform:translateX(-50%)}.opn:hover{transform:translateX(-50%)}
+ .pan{top:auto;bottom:0;left:0;right:0;width:auto;transform:translateY(105%);background:var(--bg);z-index:55;border-radius:26px 26px 0 0;padding:24px 20px 90px;transition:transform .5s cubic-bezier(.2,.9,.2,1),visibility 0s .5s;visibility:hidden}.pan.on{transform:none;visibility:visible;transition:transform .5s cubic-bezier(.2,.9,.2,1)}}
+@media(min-width:701px) and (max-width:900px){.rail .th{width:58px;height:58px}}
+.men{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(56px,6vw,86px) 26px;margin-top:clamp(90px,9vw,130px)}
+.men article{background:#0002;border-radius:32px;padding:0 26px 26px;display:flex;flex-direction:column;transition:background .4s}.men article:hover{background:#0004}.men img{width:78%;margin:-68px auto 6px;transition:transform .6s cubic-bezier(.2,1.5,.4,1)}.men article:hover img{transform:translateY(-14px) rotate(-5deg) scale(1.06)}
+.men h3{font:400 25px/1.05 var(--fd)}.men p{margin:8px 0 18px;flex:1}.men .r{display:flex;justify-content:space-between;align-items:center}.men .r b{font:400 26px var(--fd)}.men .btn{min-height:46px;padding:0 20px}
+.casa{background:#e9cfa9;color:#1a0d08}.casa .g{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(24px,5vw,80px);align-items:center}.casa figure{border-radius:34px;overflow:hidden}.casa figure img{width:100%;aspect-ratio:1/1;object-fit:cover}.casa p{font-size:20px;margin:22px 0 28px;max-width:34em}.casa .btn{--btn:#1a0d08;--btnink:#fff6ea}
+.don .g{display:grid;grid-template-columns:1fr minmax(0,560px);gap:clamp(30px,6vw,100px);align-items:center}.don p{font-size:20px;margin:22px 0;max-width:30em}
+@media(max-width:900px){.casa .g,.don .g{grid-template-columns:1fr}}
+</style>
+</head>
+<body id="top">
+<script src="lib/gsap.min.js"></script><script src="lib/ScrollTrigger.min.js"></script><script src="lib/Draggable.min.js"></script><script src="lib/lenis.min.js"></script>
+
+<a class="skip" href="#carta">Ir a la carta</a>
+<nav class="nav" aria-label="Principal"><a class="brand" href="#top"><img src="img/logo-crema.svg" alt=""><span>Arte Sano House</span></a><div class="links"><a href="#top">Sabores</a><a href="#carta">Carta</a><a href="#casa">La casa</a><a href="#donde">Dónde</a></div><button class="btn navb" data-open-book="">Reservar</button></nav>
+<main>
+<section class="hero" aria-roledescription="carrusel" aria-label="Sabores de la casa">
+ <div class="ghost" aria-hidden="true">GLASEADA</div><img class="still" src="img/glaseada.webp" alt=""><canvas class="gl" aria-hidden="true"></canvas>
+ <div class="info" aria-live="polite"><h1>La Glaseada</h1><p class="k"></p><p class="d"></p><div class="tags"></div><p class="pr"></p></div>
+ <button class="btn opn">Armala a tu gusto</button>
+ <form class="pan"><h2>A tu gusto</h2><fieldset><legend>Tamaño</legend><div class="seg sz"></div></fieldset><fieldset><legend class="l2"></legend><div class="seg pt"></div></fieldset><fieldset class="ck"><legend>Sumale</legend><div class="ex"></div></fieldset><button class="btn">Agregar</button></form>
+ <div class="rail"><button class="ar" data-d="-1" aria-label="Sabor anterior">←</button><span class="ths" style="display:contents"></span><button class="ar" data-d="1" aria-label="Sabor siguiente">→</button></div>
+</section>
+<section class="sec wrap" id="carta"><h2 class="big" data-rise>Siete razones para tener hambre</h2><div class="men"></div></section>
+<section class="casa sec" id="casa"><div class="wrap g"><figure data-rise><img src="img/foto-mesa.webp" alt="Dos manos sostienen una hamburguesa glaseada sobre papas y salsas en papel con el sello de la casa" loading="lazy"></figure><div><h2 class="big">Se come con las dos manos</h2><p>Pan de sésamo brillante, papas en papel sellado y salsas para todos. Nada de poses: acá se viene a ensuciarse los dedos.</p><button class="btn" data-open-book="">Guardame un lugar</button></div></div></section>
+<section class="don sec wrap" id="donde"><div class="g"><div><h2 class="big" data-rise>Tu mesa, en seis toques</h2><p>Elegís, confirmás y sigue por WhatsApp. Si preferís hablar, Sana te atiende a cualquier hora.</p><a class="btn alt" data-map href="#">Cómo llegar</a></div><div data-book=""></div></div></section>
+</main>
+<footer class="foot"><div class="fg"><img src="img/logo-crema.svg" alt="Arte Sano House, desde 2024" class="fl" width="190" height="190"><div><h2>Cambiá de sabor. Volvé mañana.</h2><div class="fa"><button class="btn" data-open-book="">Reservar mesa</button><button class="btn alt" data-talk="">Hablar con Sana</button></div></div><ul><li><a data-map href="#">Santa Cruz de la Sierra, Bolivia</a></li><li data-hours></li><li><a data-ig href="#">@artesano_house</a></li><li><a data-wa="Hola Arte Sano House" href="#">WhatsApp</a></li></ul></div><p class="fn">Maqueta de diseño. Nombres de platos, precios y horario son de muestra; la comida es una recreación 3D y las fotos vienen del Instagram de la casa.</p></footer>
+<script src="js/core.js"></script>
+<script type="module">
+import{Stage,T,tex,tryGL}from'./js/fx.js';
+const{MENU,EXTRAS,$,$$,I,calm,add}=A;A.smooth();
+$('.men').innerHTML=MENU.map(m=>`<article><img src="${I(m.id)}" alt="" loading="lazy"><h3>${m.n}</h3><p>${m.d}</p><div class="r"><b>Bs ${m.p}</b><button class="btn" data-add="${m.id}">Agregar</button></div></article>`).join('');
+$('.ths').innerHTML=MENU.map((m,i)=>`<button class="th" data-i="${i}" aria-label="${m.n}"><img src="${I(m.id)}" alt=""></button>`).join('');
+let cur=0,lock=false;
+// ---- 3D set: dish, splash and ingredients on separate depths
+const S=tryGL(()=>new Stage($('.gl')));let dish,spl,fl=[],k={s:1};
+if(S){spl=S.sprite(I('i_splash'),1);dish=S.sprite(I(MENU[0].id),1);dish.renderOrder=5;spl.renderOrder=2;dish.userData={x:0,r:0,k:1};spl.userData={r:0,k:1};
+ const spots=[[-.45,.43,-1.5,.19],[.36,.43,-1.2,.17],[-.44,-.37,1.4,.19],[.34,-.31,1.2,.17],[-.24,.47,-2.5,.11],[-.30,-.34,2,.12],[-.78,.46,-3,.12],[.80,.47,-3,.12]];
+ spots.forEach(([x,y,z,s],i)=>{const m=S.sprite(I(MENU[0].f[i%4]),1);m.userData={x,y,z,s,r:i*1.7,o:1,k:1,i};m.renderOrder=z>0?8:1;m.position.z=z;fl.push(m)});
+ S.resize(()=>{k.s=Math.min(S.vh*(S.W<900?.52:.74),S.vw*(S.W<900?.96:.5))});
+ S.on.push(t=>{const mob=S.W<900,mx=S.m.sx,my=S.m.sy,cy=mob?-.35:.12;dish.position.set(dish.userData.x||0,cy+Math.sin(t*1.1)*.07,0);dish.scale.setScalar(k.s*(dish.userData.k??1));dish.rotation.set(-my*.12,mx*.22,(dish.userData.r||0)+Math.sin(t*.7)*.012);
+  spl.position.set(mx*.12,cy+.25,-.8);spl.scale.setScalar(k.s*1.28*(spl.userData.k??1));spl.rotation.z=(spl.userData.r||0)+Math.sin(t*.5)*.05;
+  fl.forEach(m=>{const u=m.userData,R=u.o,w=mob?S.vw*1.0:Math.min(S.vw*.62,k.s*1.75),h=mob?S.vh*.62:S.vh*.86;m.position.x=u.x*w*R+mx*u.z*.16;m.position.y=cy+u.y*h*R+my*u.z*.16+Math.sin(t*.9+u.i)*.12;const q=u.s*k.s*1.25*(u.k??1);m.scale.setScalar(q);m.rotation.set(Math.sin(t*.6+u.i)*.35,Math.cos(t*.5+u.i*2)*.5,u.r+Math.sin(t*.4+u.i)*.3)})});}
+const paint=m=>{$('.info h1').textContent=m.n;$('.info .k').textContent=m.k;$('.info .d').textContent=m.d;$('.tags').innerHTML=m.t.map(x=>`<span>${x}</span>`).join('');
+ const caf=m.cat==='Café',seg=(n,o)=>o.map((x,i)=>`<label><input type="radio" name="${n}" value="${x[1]}" data-l="${x[0]}" ${i===(n==='sz'?0:0)?'checked':''}>${x[0]}</label>`).join('');
+ $('.sz').innerHTML=seg('sz',caf?[['Regular',0],['Grande',6]]:[['Sola',0],['Con papas',12],['Combo',20]]);$('.l2').textContent=caf?'Leche':'Picante';$('.pt').innerHTML=seg('pt',caf?[['Entera',0],['Almendra',5],['Avena',5]]:[['Nada',0],['Medio',0],['Mucho',0]]);
+ $('.ex').innerHTML=EXTRAS[m.cat].map(([n,p],i)=>`<label><input type="checkbox" id="ex${i}" value="${p}" data-l="${n}">${n}<span>+${p}</span></label>`).join('');sum()};
+const sum=()=>{const x=$$('.pan :checked').reduce((a,e)=>a+ +e.value,0),t=MENU[cur].p+x;$('.pan .btn').textContent=`Agregar, Bs ${t}`;$('.pr').textContent=`Bs ${t}`;return x};
+$('.pan').oninput=sum;$('.pan').onsubmit=e=>{e.preventDefault();const x=sum();add(MENU[cur],$$('.pan :checked').map(e=>e.dataset.l).filter(l=>!['Sola','Nada','Regular','Entera'].includes(l)),x);$('.pan').classList.remove('on')};
+$('.opn').onclick=()=>{$('.pan').classList.add('on')};document.addEventListener('pointerdown',e=>{if(!e.target.closest('.pan,.opn'))$('.pan').classList.remove('on')});
+function go(i,dir){i=(i+MENU.length)%MENU.length;if(lock||i===cur)return;dir=dir||(i>cur?1:-1);lock=true;cur=i;const m=MENU[i];$$('.th').forEach((b,j)=>b.classList.toggle('on',j===i));
+ const D=calm?.01:1;gsap.to(':root',{'--bg':m.c,'--bg2':m.c2,duration:.9*D,ease:'power2.inOut'});document.querySelector('meta[name=theme-color]').content=m.c;
+ gsap.timeline({onComplete:()=>lock=false}).to('.ghost',{xPercent:-50-60*dir,opacity:0,duration:.4*D,ease:'power2.in'},0).to('.info>*',{x:-50*dir,opacity:0,stagger:.03,duration:.3*D,ease:'power2.in'},0).add(()=>{$('.ghost').textContent=m.w;paint(m);$('.still').src=I(m.id)}).fromTo('.ghost',{xPercent:-50+60*dir,opacity:0},{xPercent:-50,opacity:.62,duration:.8*D,ease:'power3.out'}).fromTo('.info>*',{x:50*dir,opacity:0},{x:0,opacity:1,stagger:.04,duration:.55*D,ease:'power3.out'},'<');
+ if(S){const d=dish.userData;gsap.timeline().to(d,{x:-S.vw*.8*dir,r:.9*dir,duration:.45*D,ease:'power2.in'}).add(()=>{dish.material.map=tex(I(m.id));spl.material.map=tex(I(m.s));d.x=S.vw*.8*dir;d.r=-.9*dir}).to(d,{x:0,r:0,duration:.95*D,ease:'back.out(1.25)'}).fromTo(spl.userData,{k:.2,r:-1.4*dir},{k:1,r:0,duration:.95*D,ease:'back.out(1.6)'},'<.1');
+  fl.forEach((f,j)=>{const u=f.userData;gsap.timeline({delay:j*.018}).to(u,{o:2.4,r:u.r+dir*2,duration:.42*D,ease:'power2.in'}).add(()=>{f.material.map=tex(I(m.f[j%4]));u.o=.05;u.k=.1}).to(u,{o:1,k:1,duration:1.0*D,ease:'back.out(1.5)'})})}}
+paint(MENU[0]);$$('.th')[0].classList.add('on');MENU.forEach(m=>{tex(I(m.id));tex(I(m.s));m.f.forEach(f=>tex(I(f)))});
+$('.rail').onclick=e=>{const b=e.target.closest('button');if(!b)return;b.dataset.d?go(cur+ +b.dataset.d,+b.dataset.d):go(+b.dataset.i)};
+A.swipe($('.hero'),d=>go(cur+d,d),(d,end)=>{if(!S||lock)return;end?gsap.to(dish.userData,{x:0,r:0,duration:.5,ease:'back.out(2)'}):(dish.userData.x=d/S.W*S.vw*.5,dish.userData.r=-d/S.W*.5)});
+addEventListener('keydown',e=>{if(scrollY<innerHeight/2&&!e.target.closest('input,textarea,.sheet')){if(e.key==='ArrowRight')go(cur+1,1);if(e.key==='ArrowLeft')go(cur-1,-1)}});
+if(!calm){if(S){gsap.from(dish.userData,{k:.3,r:-1,duration:1.4,ease:'elastic.out(1,.6)'});fl.forEach((f,j)=>gsap.from(f.userData,{o:.05,k:.1,duration:1.3,delay:.15+j*.04,ease:'back.out(1.6)'}))}gsap.from('.info>*',{x:-60,opacity:0,stagger:.07,duration:.8,ease:'power3.out',clearProps:'transform,opacity'});gsap.from('.th',{y:80,stagger:.05,duration:.7,ease:'back.out(1.8)',clearProps:'transform'})}
+</script>
+
+</body>
+</html>

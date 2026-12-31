@@ -1,0 +1,50 @@
+{"title":"Arte Sano House: Brasa","search":"Dark restaurant website mockup with a live fire shader and a burger that comes apart layer by layer as you scroll.","theme":"#0d0907","fonts":["Big+Shoulders+Display:wght@800;900","Barlow:wght@400;600;700"],"nav":[["La capa por capa","capas"],["Carta","carta"],["Eventos","salon"]],"bye":"El fuego sigue prendido."}
+<style>
+:root{--bg:#0d0907;--ink:#f0d9b5;--fd:'Big Shoulders Display',Impact,sans-serif;--fb:'Barlow',system-ui,sans-serif;--fw:900;--fbg:#c8371b;--fink:#fff1dc;--btn:#e9cfa9;--btnink:#160d08}
+.hero{height:100svh;min-height:640px;position:relative;overflow:hidden}.hero .fire{position:absolute;inset:0}.fire canvas{width:100%;height:100%}
+.hero h1{position:absolute;left:0;right:0;top:clamp(78px,11vh,120px);text-align:center;font:900 min(24.5vw,40vh)/.8 var(--fd);letter-spacing:-.015em}
+.hero .sp{position:absolute;left:50%;bottom:-1%;width:min(84vh,96vw);aspect-ratio:1;transform:translateX(-50%);cursor:grab;touch-action:pan-y}.hero .sp canvas{width:100%;height:100%}
+.hero .l{position:absolute;left:max(20px,5vw);bottom:clamp(110px,12vh,130px);max-width:310px;font-size:20px;line-height:1.35;background:#0d0907;padding:18px 20px;border-radius:14px}.hero .r{background:#0d0907;padding:18px 20px;border-radius:14px;position:absolute;right:max(20px,5vw);bottom:clamp(110px,12vh,130px);text-align:right}.hero .r b{display:block;font:900 64px/.9 var(--fd)}.hero .r .btn{margin-top:14px}
+@media(max-width:820px){.hero h1{top:92px;font-size:27vw}.hero .sp{bottom:15%;width:104vw;margin-left:0}.hero .l{left:20px;right:20px;max-width:none;top:calc(92px + 46vw);bottom:auto;text-align:center;font-size:18px;background:none;padding:0}.hero .r{padding:10px 12px 10px 18px;left:20px;right:20px;bottom:92px;text-align:center;display:flex;justify-content:space-between;align-items:center}.hero .r b{font-size:50px}.hero .r .btn{margin:0}}
+.cap{position:relative}.pin{height:100svh;min-height:600px;position:relative;overflow:hidden}.pin .st{position:absolute;left:50%;top:50%;height:min(78vh,92vw);aspect-ratio:1;transform:translate(-50%,-50%)}.pin .st img{position:absolute;inset:0;width:100%;height:100%;will-change:transform}
+.pin .tx{position:absolute;width:min(330px,28vw);top:50%;transform:translateY(-50%);opacity:0}.pin .tx:nth-of-type(odd){left:max(20px,7vw)}.pin .tx:nth-of-type(even){right:max(20px,7vw)}.pin .tx h3{font:900 clamp(46px,5.6vw,92px)/.86 var(--fd)}.pin .tx p{font-size:19px;margin-top:14px}
+.pin h2{position:absolute;left:0;right:0;top:96px;text-align:center;font:900 clamp(40px,5vw,76px)/.9 var(--fd)}
+@media(max-width:820px){.pin .st{top:43%;height:auto;width:100vw}.pin .tx,.pin .tx:nth-of-type(n){left:20px;right:84px;width:auto;top:auto;bottom:40px;transform:none}.pin .tx h3{font-size:46px}.pin .tx p{font-size:17px;margin-top:6px}.pin h2{top:84px;font-size:38px}}
+.lst{border-top:2px solid #f0d9b533}.lst li{border-bottom:2px solid #f0d9b533;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,22em) auto auto;gap:24px;align-items:center;padding:16px 0;position:relative;transition:padding .4s}.lst h3{font:900 clamp(40px,6.4vw,104px)/.86 var(--fd);transition:color .3s}.lst .p{font:900 40px/1 var(--fd);white-space:nowrap}.lst .th{display:none}.lst .btn{min-width:52px;padding:0 20px}
+@media(hover:hover) and (min-width:1000px){.lst li:hover{padding-left:34px}.lst li:hover h3{color:#ff6a2b}}
+.fly{position:fixed;left:0;top:0;width:380px;height:380px;pointer-events:none;z-index:40;opacity:0;margin:-190px 0 0 -190px}
+@media(max-width:999px){.lst li{grid-template-columns:96px 1fr auto;gap:6px 14px;padding:18px 0}.lst .th{display:block;width:96px;grid-row:1/3}.lst h3{font-size:38px;grid-column:2/4}.lst p{display:none}.lst .p{font-size:32px;grid-column:2}}
+.jug{height:92svh;position:relative;overflow:hidden}.jug img{position:absolute;inset:-12% 0;width:100%;height:124%;object-fit:cover}.jug h2{position:absolute;left:max(20px,5vw);right:20px;bottom:7%;font:900 clamp(64px,13vw,220px)/.8 var(--fd);color:#fff1dc}
+.sal .g{display:grid;grid-template-columns:1.1fr minmax(0,540px);gap:clamp(28px,5vw,80px);align-items:center}.sal img{border-radius:8px;width:100%;margin-top:30px}.sal p{font-size:20px;margin-top:20px;max-width:32em}@media(max-width:900px){.sal .g{grid-template-columns:1fr}}
+</style>
+<!--nav-->
+<main>
+<section class="hero"><div class="fire"><canvas></canvas></div><h1 aria-label="Hecho a fuego">A FUEGO</h1><div class="sp"><canvas aria-label="Hamburguesa La Glaseada, arrastrá para girarla" role="img"></canvas></div><p class="l">Plancha al rojo, bordes crocantes y glaseado que chorrea. Girala, mirala bien.</p><div class="r"><b>Bs 45</b><button class="btn" data-add="glaseada">Quiero La Glaseada</button></div></section>
+<section class="cap" id="capas"><div class="pin"><h2>Doble Arte, capa por capa</h2><div class="st"></div></div></section>
+<section class="sec wrap" id="carta"><h2 class="big" style="margin-bottom:44px">Sale de la plancha</h2><ul class="lst"></ul></section>
+<section class="jug"><img src="img/foto-jugo.webp" alt="Primer plano de una hamburguesa bañada en salsa en la casa" loading="lazy"><h2>Que chorree.</h2></section>
+<section class="sal sec wrap" id="salon"><div class="g"><div><h2 class="big">El salón es tuyo por una noche</h2><p>Cumpleaños, graduaciones, cenas de equipo. Armamos la mesa larga y el fuego hace el resto.</p><img src="img/foto-salon.webp" alt="Celebración en el salón de Arte Sano House, con globos al fondo" loading="lazy" data-rise></div><div data-book=""></div></div></section>
+</main><img class="fly" alt="">
+<!--foot-->
+<!--core-->
+<script type="module">
+import{shade,tryGL,turntable}from'./js/fx.js';
+const{MENU,$,$$,I,calm}=A;A.smooth();
+tryGL(()=>{const u=shade($('.fire canvas'),`void main(){vec2 p=v;p.x*=asp;float y=p.y;vec2 q=vec2(p.x*2.2,y*1.5-t*.62);float w=fbm(q+fbm(q*1.6+vec2(0.,-t*.4))*1.3);float hx=.42+.20*fbm(vec2(p.x*1.4,t*.22))+.12*(m.x>0.?exp(-pow((v.x-m.x)*4.,2.)):0.);float f=smoothstep(hx*1.75,0.,y+(.55-w)*.95);float c=pow(clamp(f*(w*1.75),0.,1.),1.35);vec3 k=mix(vec3(.05,.035,.027),vec3(.62,.10,.03),smoothstep(.05,.42,c));k=mix(k,vec3(1.,.40,.06),smoothstep(.38,.70,c));k=mix(k,vec3(1.,.66,.22),smoothstep(.78,1.,c)*.8);k*=mix(1.,.62,smoothstep(.30,.0,v.y));gl_FragColor=vec4(k,1.);}`,{zz:0},.55);addEventListener('pointermove',e=>gsap.to(u.m.value,{x:e.clientX/innerWidth,duration:.8}),{passive:true})});
+// turntable burger: idles, drag spins it with inertia
+const tt=turntable($('.sp canvas'));let a=0,vel=.045,dn=null;$('.sp').onpointerdown=e=>{dn=e.clientX;$('.sp').setPointerCapture(e.pointerId)};$('.sp').onpointermove=e=>{if(dn===null)return;vel=(e.clientX-dn)*.045;dn=e.clientX;a+=vel};$('.sp').onpointerup=$('.sp').onpointercancel=()=>dn=null;
+gsap.ticker.add(()=>{if(dn===null){a+=vel;vel+=((calm?0:.045)-vel)*.04}tt.set(a)});
+if(!calm){gsap.from(A.split($('h1')),{yPercent:120,opacity:0,stagger:.05,duration:1,ease:'back.out(1.4)'});gsap.from('.sp',{y:200,scale:.7,duration:1.4,ease:'power4.out'});gsap.to('.hero h1',{yPercent:60,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}})}
+// exploded view
+const L=[['bot',-2.6,'La base','Pan de sésamo tostado en la misma plancha.'],['let',-1.85,'Lechuga','Fría y crujiente, para que el resto pueda gritar.'],['tom',-1.25,'Tomate','Rodajas gruesas, con jugo.'],['pat',-.55,'Primera carne','Aplastada fuerte: borde fino y crocante.'],['ch',-.25,'Cheddar','Entra cuando la carne todavía chilla.'],['pat2',.45,'Segunda carne','Porque una se termina muy rápido.'],['ch2',.75,'Más cheddar','No hace falta explicarlo.'],['pk',1.35,'Pepinillo','Ácido justo, en rodajas onduladas.'],['sa',1.85,'Salsa de la casa','Tibia, brillante, la que mancha.'],['top',2.5,'La tapa','Brioche con sésamo blanco y negro.']];
+$('.st').innerHTML=L.map(l=>`<img src="img/L_${l[0]}.webp" alt="" data-k="${l[0]}">`).join('');const pin=$('.pin');L.filter((_,i)=>[0,3,4,7,8,9].includes(i)).forEach(l=>{const d=document.createElement('div');d.className='tx';d.dataset.k=l[0];d.innerHTML=`<h3>${l[2]}</h3><p>${l[3]}</p>`;pin.append(d)});
+{const im=$$('.st img'),tx=$$('.pin .tx');tx.forEach((t,i)=>t.style.cssText+=i%2?'left:auto;right:max(20px,7vw)':'right:auto;left:max(20px,7vw)');
+const mob=innerWidth<=820;if(mob)tx.forEach(t=>{t.style.left='20px';t.style.right='84px'});
+const g=mob?8.6:9.4;const tl=gsap.timeline({scrollTrigger:{trigger:pin,start:'top top',end:'+=420%',pin:true,scrub:calm?true:.8}});
+im.forEach((m,i)=>tl.to(m,{yPercent:-L[i][1]*g,scale:.62,duration:1.6,ease:'power2.inOut'},0));tl.to('.pin h2',{opacity:0,duration:.4},.6);
+tx.forEach((t,i)=>{const at=1.7+i*1.1,sel=im.filter(m=>m.dataset.k===t.dataset.k||(t.dataset.k==='ch'&&m.dataset.k==='ch2')||(t.dataset.k==='pat'&&m.dataset.k==='pat2'));tl.to(sel,{scale:.76,duration:.35},at).to(im.filter(m=>!sel.includes(m)),{opacity:.28,duration:.35},at).fromTo(t,{opacity:0,y:50},{opacity:1,y:0,duration:.35},at).to(t,{opacity:0,y:-50,duration:.3},at+.85).to(sel,{scale:.62,duration:.3},at+.85)});
+tl.to(im,{opacity:1,duration:.3}).to(im,{yPercent:0,scale:1,duration:1.3,ease:'back.out(1.6)'}).to({},{duration:.5});}
+$('.lst').innerHTML=MENU.map(m=>`<li data-i="${m.id}"><img class="th" src="${I(m.id)}" alt="" loading="lazy"><h3>${m.n}</h3><p>${m.k}.</p><span class="p">Bs ${m.p}</span><button class="btn" data-add="${m.id}" aria-label="Agregar ${m.n}">Agregar</button></li>`).join('');
+if(matchMedia('(hover:hover) and (min-width:1000px)').matches){const f=$('.fly'),x=gsap.quickTo(f,'x',{duration:.5,ease:'power3'}),y=gsap.quickTo(f,'y',{duration:.5,ease:'power3'}),r=gsap.quickTo(f,'rotation',{duration:.7,ease:'power3'});let px=0;$('.lst').addEventListener('pointermove',e=>{x(e.clientX);y(e.clientY);r((e.clientX-px)*1.2);px=e.clientX});$$('.lst li').forEach(l=>{l.onpointerenter=()=>{f.src=I(l.dataset.i);gsap.fromTo(f,{scale:.5},{scale:1,opacity:1,duration:.45,ease:'back.out(1.8)'})}});$('.lst').onpointerleave=()=>gsap.to(f,{opacity:0,scale:.6,duration:.25})}
+if(!calm)gsap.fromTo('.jug img',{yPercent:-9},{yPercent:9,ease:'none',scrollTrigger:{trigger:'.jug',scrub:true}});
+</script>

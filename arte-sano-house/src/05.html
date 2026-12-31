@@ -1,0 +1,53 @@
+{"title":"Arte Sano House: Armá la tuya","search":"Bright restaurant website mockup with a burger builder game: ingredients drop onto the bun, bounce, and the finished creation is signed and ordered.","theme":"#ffc400","fonts":["Dela+Gothic+One","DM+Sans:wght@400;600;800"],"nav":[["Armar","top"],["Ideas","ideas"],["Carta","carta"],["La mesa","mesa"]],"bye":"La próxima la firmás vos.","logo":"negro","flogo":"negro"}
+<style>
+:root{--bg:#ffc400;--ink:#14110d;--fd:'Dela Gothic One',Impact,sans-serif;--fb:'DM Sans',system-ui,sans-serif;--fw:400;--fbg:#ff4d2e;--fink:#14110d;--btn:#14110d;--btnink:#fff}
+.lab{height:100svh;min-height:720px;position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(300px,27vw) 1fr minmax(300px,24vw);gap:10px;padding:92px max(20px,3vw) 26px}
+.lab h1{font:400 clamp(36px,3.9vw,66px)/.98 var(--fd);margin-bottom:14px}.lab .hp{font-size:18px;max-width:24em}
+.bits{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:22px}.bits button{background:#fff;border-radius:20px;padding:6px 6px 10px;font-weight:800;font-size:14.5px;line-height:1.1;transition:transform .35s cubic-bezier(.2,1.8,.4,1),background .2s}.bits button:hover{transform:translateY(-5px) rotate(-2deg)}.bits button:active{transform:scale(.92)}.bits img{width:100%;height:62px;object-fit:contain;margin-bottom:4px}.bits small{display:block;font-weight:600;opacity:.8;font-size:13.5px}
+.stk{position:relative}.stk .pl{position:absolute;left:50%;bottom:11%;width:min(62vh,38vw);aspect-ratio:5;transform:translateX(-50%);border-radius:50%;background:#14110d}.stk .pl::after{content:'';position:absolute;inset:0 0 8% 0;border-radius:50%;background:#fff}
+.stk .bx{position:absolute;left:50%;bottom:11%;width:min(68vh,42vw);aspect-ratio:1;transform:translateX(-50%);transform-origin:50% 88%}.stk .bx img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;will-change:transform}
+.bill{align-self:center;background:#fff;border-radius:26px;padding:22px;transform:rotate(1.5deg)}.bill h2{font:400 clamp(21px,1.8vw,28px)/1.08 var(--fd);min-height:2.2em}.bill ul{margin:14px 0;max-height:33vh;overflow:auto}.bill li{display:flex;justify-content:space-between;align-items:center;font-weight:600;border-bottom:2px dotted #0003;min-height:40px}.bill li button{width:44px;height:40px;font-size:20px}.bill .tt{display:flex;justify-content:space-between;font:400 30px/1 var(--fd);margin:14px 0}.bill .btn{width:100%}.bill .two{display:flex;gap:8px;margin-top:8px}.bill .two .btn{min-height:46px;padding:0 10px;font-size:15.5px}
+@media(max-width:900px){.lab{display:flex;flex-direction:column;height:auto;min-height:0;padding:84px 16px 30px;gap:0}.lab h1{font-size:34px;margin:0 0 6px}.lab .hp{font-size:16px}.lab>div:first-child{display:contents}.lab h1{order:0}.lab .hp{order:1}.stk{order:2;height:44svh;min-height:330px}.stk .pl{width:78vw;bottom:5%}.stk .bx{width:min(84vw,46svh);bottom:5%}.bits{order:3;margin:6px -16px 0;padding:6px 16px 10px;display:flex;overflow-x:auto;scrollbar-width:none}.bits button{flex:0 0 102px}.bill{order:4;align-self:stretch;transform:none;margin-top:14px}.bill h2{min-height:0}}
+.ide{background:#ff4d2e}.ide .g{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:46px}.ide button.c{background:var(--bg);border-radius:34px;padding:26px 24px;text-align:left;transition:transform .5s cubic-bezier(.2,1.6,.4,1)}.ide button.c:hover{transform:rotate(-2deg) scale(1.02)}.ide .mini{position:relative;height:300px;margin-bottom:14px}.ide .mini img{position:absolute;left:50%;bottom:-24px;width:290px;height:290px;margin-left:-145px}.ide h3{font:400 28px/1.05 var(--fd)}.ide .c p{margin-top:8px;font-size:17px}
+.crt{background:#fff}.crt ul{columns:2;column-gap:5vw;margin-top:40px}.crt li{break-inside:avoid;display:flex;gap:16px;align-items:center;padding:12px 0;border-bottom:3px solid var(--ink)}.crt li img{width:104px;height:104px;object-fit:contain;transition:transform .5s cubic-bezier(.2,1.8,.4,1)}.crt li:hover img{transform:rotate(-12deg) scale(1.18)}.crt h3{font:400 23px/1.05 var(--fd)}.crt div{flex:1}.crt b{white-space:nowrap}.crt .btn{min-height:46px;min-width:46px;padding:0;width:46px;font-size:24px}
+.mes .g{display:grid;grid-template-columns:1fr minmax(0,560px);gap:5vw;align-items:center}.mes figure{border-radius:36px;overflow:hidden;margin-top:30px;transform:rotate(-1.5deg)}.mes figure img{width:100%}
+@media(max-width:900px){.ide .g,.mes .g{grid-template-columns:1fr}.crt ul{columns:1}}@media(max-width:560px){.crt li img{width:64px!important;height:64px!important}.crt li{gap:12px!important}}
+</style>
+<!--nav-->
+<main>
+<section class="lab"><div><h1>Armá tu obra maestra</h1><p class="hp">Tocá un ingrediente y cae al pan. Tocalo en la lista para sacarlo.</p><div class="bits"></div></div><div class="stk"><div class="pl"></div><div class="bx" role="img" aria-label="Tu hamburguesa"></div></div>
+<aside class="bill"><h2></h2><ul></ul><div class="tt"><span>Total</span><span class="pz"></span></div><button class="btn sv">Firmar y agregar</button><div class="two"><button class="btn alt rn">Sorprendeme</button><button class="btn alt cl">De cero</button></div></aside></section>
+<section class="ide sec" id="ideas"><div class="wrap"><h2 class="big">Obras de otros días</h2><div class="g"></div></div></section>
+<section class="crt sec" id="carta"><div class="wrap"><h2 class="big">O dejanos a nosotros</h2><ul></ul></div></section>
+<section class="mes sec" id="mesa"><div class="wrap g"><div><h2 class="big">Exponela en nuestra mesa</h2><figure><img src="img/foto-mesa.webp" alt="Hamburguesa, papas y salsas sobre papel de la casa" loading="lazy"></figure></div><div data-book=""></div></div></section>
+</main>
+<!--foot-->
+<!--core-->
+<script type="module">
+const{MENU,$,$$,I,calm,add,toast}=A;A.smooth();
+// z = height it was rendered at, h = thickness once stacked (burger units, 3.05 per picture)
+const B={bot:['Pan',0,.36,'L_bot',0],let:['Lechuga',.36,.17,'L_let',2,'i_leaf'],tom:['Tomate',.55,.10,'L_tom',2,'i_tomato'],pat:['Carne',.60,.26,'L_pat',14],ch:['Cheddar',.86,.045,'L_ch',5,'i_cheese'],pk:['Pepinillo',1.17,.07,'L_pk',2,'i_pickle'],sa:['Salsa',1.23,.05,'L_sa',2],top:['Tapa',1.36,.6,'L_top',0]};
+const PICK=['pat','ch','let','tom','pk','sa'];$('.bits').innerHTML=PICK.map(k=>`<button data-k="${k}"><img src="${I(B[k][5]||B[k][3])}" alt="">${B[k][0]}<small>Bs ${B[k][4]}</small></button>`).join('');
+let st=[];const bx=$('.bx'),U=100/3.05,BASE=14,MAX=14;
+const names=s=>{const c=k=>s.filter(x=>x===k).length;if(!s.length)return'Pan solo (minimalismo)';if(c('pat')>=4)return'La Torre de Santa Cruz';if(!c('pat'))return'Naturaleza muerta';if(c('ch')>=3)return'Cascada amarilla';if(c('let')+c('tom')+c('pk')>=4)return'Jardín en llamas';if(c('sa')>=2)return'Expresionismo salsero';if(c('pat')===3)return'Tríptico de carne';if(c('pat')===2)return'Dúo sobre pan';return s.length<3?'Estudio en pan y carne':'Retrato con cheddar'};
+const layers=s=>{let z=.36;const o=[['bot',0]];s.forEach(k=>{o.push([k,z+(k==='let'?.06:0)]);z+=B[k][2]});o.push(['top',z]);return{o,h:z+.6}};
+const y=(k,z)=>-(z-B[k][1])*U;
+function draw(nw){const L=layers(st),sc=Math.min(1,2.35/L.h);const old=$$('img',bx);
+ const top=old.length?old[old.length-1]:null;
+ L.o.forEach(([k,z],i)=>{let m=k==='top'&&top?top:old[i]&&old[i]!==top?old[i]:null;const fresh=!m;if(!m){m=new Image();m.alt='';}if(m.dataset.k!==k){m.src=I(B[k][3]);m.dataset.k=k}m._u=1;bx.append(m);const Y=y(k,z);if(fresh&&!calm){gsap.fromTo(m,{yPercent:Y-120,rotation:gsap.utils.random(-14,14)},{yPercent:Y,rotation:0,duration:.75,ease:'bounce.out'})}else if(k==='top'&&nw&&!calm){gsap.timeline().to(m,{yPercent:Y-46,rotation:-7,duration:.2,ease:'power2.out',overwrite:true}).to(m,{yPercent:Y,rotation:0,duration:.75,ease:'bounce.out',delay:.12})}else gsap.to(m,{yPercent:Y,rotation:0,duration:calm?0:.5,ease:'back.out(1.6)',overwrite:true})});
+ old.forEach(m=>{if(m._u){m._u=0;return}gsap.to(m,{xPercent:140,rotation:80,opacity:0,duration:.4,onComplete:()=>m.remove()})});$$('img',bx).forEach(m=>m._u=0);
+ gsap.to(bx,{scale:sc,duration:.5,ease:'back.out(1.4)'});if(nw&&!calm)gsap.fromTo(bx,{scaleY:sc*.9,scaleX:sc*1.05},{scaleY:sc,scaleX:sc,duration:.9,delay:.32,ease:'elastic.out(1.1,.35)'});
+ const p=BASE+st.reduce((a,k)=>a+B[k][4],0);$('.bill h2').textContent=names(st);$('.pz').textContent=`Bs ${p}`;
+ $('.bill ul').innerHTML='<li>Tapa de sésamo</li>'+st.map((k,i)=>[k,i]).reverse().map(([k,i])=>`<li>${B[k][0]}<button data-r="${i}" aria-label="Sacar ${B[k][0]}">×</button></li>`).join('')+'<li>Base tostada</li>';return p}
+$('.bits').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(st.length>=MAX)return toast('Más alto no entra en la boca');st.push(b.dataset.k);draw(1)};
+$('.bill ul').onclick=e=>{const b=e.target.closest('button');if(b){st.splice(+b.dataset.r,1);draw()}};
+const load=(a,d=0)=>{st=[];draw();a.forEach((k,i)=>setTimeout(()=>{st.push(k);draw(1)},calm?0:d+i*170))};
+$('.cl').onclick=()=>{st=[];draw()};$('.rn').onclick=()=>{const r=['let'];const n=3+Math.random()*4|0;for(let i=0;i<n;i++)r.push(PICK[Math.random()*PICK.length|0]);if(!r.includes('pat'))r.splice(1,0,'pat');load(r)};
+$('.sv').onclick=()=>{const p=draw();add({id:'obra',n:`“${names(st)}”`,p,img:'img/burger.webp'},st.map(k=>B[k][0]))};
+load(['let','tom','pat','ch','pk','sa'],500);
+const ID=[['Dúo sobre pan',['let','tom','pat','ch','pat','ch','sa'],'Dos carnes, dos quesos, equilibrio clásico.'],['La Torre de Santa Cruz',['pat','ch','pat','ch','pat','ch','pat','ch'],'Requiere permiso de construcción.'],['Jardín en llamas',['let','let','tom','pk','pat','pk','sa'],'Verde por todos lados y una carne al centro.']];
+$('.ide .g').innerHTML=ID.map((d,i)=>{const L=layers(d[1]),s=Math.min(1,2.3/L.h);return`<button class="c" data-i="${i}"><div class="mini"><div style="position:absolute;inset:0;transform:scale(${s});transform-origin:50% 100%">${L.o.map(([k,z])=>`<img src="${I(B[k][3])}" alt="" loading="lazy" style="transform:translateY(${y(k,z)}%)">`).join('')}</div></div><h3>${d[0]}</h3><p>${d[2]} Tocá para armarla.</p></button>`}).join('');
+$('.ide .g').onclick=e=>{const b=e.target.closest('.c');if(!b)return;A.lenis?A.lenis.scrollTo(0,{duration:1.1}):scrollTo(0,0);load(ID[+b.dataset.i][1],900)};
+if(!calm)$$('.ide .c').forEach((c,i)=>gsap.from($$('img',c),{y:'-=420',opacity:0,stagger:.06,duration:.8,ease:'bounce.out',scrollTrigger:{trigger:c,start:'top 85%'}}));
+$('.crt ul').innerHTML=MENU.map(m=>`<li><img src="${I(m.id)}" alt="" loading="lazy"><div><h3>${m.n}</h3>${m.k}</div><b>Bs ${m.p}</b><button class="btn" data-add="${m.id}" aria-label="Agregar ${m.n}">+</button></li>`).join('');
+</script>

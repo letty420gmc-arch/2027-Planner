@@ -1,0 +1,11 @@
+const {chromium}=require('playwright');const fs=require('fs');const I=process.argv[2],O=process.argv[3];
+(async()=>{const b=await chromium.launch();const k=fs.readFileSync(I+'/logo-negro.svg','utf8'),c=fs.readFileSync(I+'/logo-crema.svg','utf8');const u=s=>'data:image/svg+xml;base64,'+Buffer.from(s).toString('base64');
+async function shot(n,w,h,html,t){const p=await b.newPage({viewport:{width:w,height:h}});await p.setContent('<body style="margin:0">'+html);await p.waitForTimeout(300);await p.screenshot({path:O+'/'+n+'.png',omitBackground:!!t});await p.close()}
+let pat='';for(let y=0;y<8;y++)for(let x=0;x<8;x++)pat+=`<img src="${u(k)}" style="position:absolute;width:190px;left:${x*256+(y%2?128:0)-60}px;top:${y*256+30}px;transform:rotate(${(x*7+y*13)%5*9-18}deg)">`;
+await shot('paper',2048,2048,`<div style="position:relative;width:2048px;height:2048px;background:#f7f5f0;overflow:hidden">${pat}</div>`);
+await shot('logo_crema',1024,1024,`<img src="${u(c)}" style="width:1024px">`,1);
+await shot('logo_test',900,450,`<div style="background:#000;width:450px;height:450px;float:left"><img src="${u(c)}" width=450></div><img src="${u(k)}" width=450>`);
+// latte art: tulip of nested crescents, heart on top
+let r='';[[770,150],[660,250],[545,310],[425,300]].forEach(([y,w])=>{r+=`<path d="M512 ${y+95}C${512-w*.55} ${y+80} ${512-w*1.1} ${y} ${512-w} ${y-78}C${512-w*.75} ${y-10} ${512-w*.35} ${y+22} 512 ${y+26}C${512+w*.35} ${y+22} ${512+w*.75} ${y-10} ${512+w} ${y-78}C${512+w*1.1} ${y} ${512+w*.55} ${y+80} 512 ${y+95}Z"/>`});
+await shot('latte',1024,1024,`<svg width=1024 height=1024><defs><radialGradient id=g><stop offset=0 stop-color="#b06a30"/><stop offset=.75 stop-color="#8f4d1d"/><stop offset=1 stop-color="#5a2a0e"/></radialGradient><filter id=f x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type=fractalNoise baseFrequency=.010 numOctaves=3 /><feDisplacementMap in=SourceGraphic scale=30 /><feGaussianBlur stdDeviation=3 /></filter></defs><rect width=1024 height=1024 fill="url(#g)"/><g filter="url(#f)" fill="#fbeed8">${r}<path d="M512 395C400 330 330 270 356 200C380 140 470 140 512 212C554 140 644 140 668 200C694 270 624 330 512 395Z"/></g></svg>`);
+await b.close()})()
